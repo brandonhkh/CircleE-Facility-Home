@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circle E Facility & Home Services | DFW Electrical, Plumbing & HVAC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141F27;
+    --ink-2:#1E313D;
+    --paper:#EDEEE6;
+    --paper-2:#F7F7F1;
+    --line:#C7CBBD;
+    --line-strong:#9AA093;
+    --amber:#F2A900;
+    --teal:#2B7A78;
+    --steel:#3E6B89;
+    --rust:#B8552A;
+    --ink-soft:rgba(20,31,39,0.68);
+    --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+  a{color:inherit;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    *{animation-duration:0.001s !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(237,238,230,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size:1.05rem;
+    text-decoration:none;
+  }
+  .logo-mark{
+    width:30px; height:30px; flex-shrink:0;
+  }
+  .logo-sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.62rem;
+    color:var(--ink-soft);
+    letter-spacing:0.08em;
+    display:block;
+    font-weight:500;
+  }
+  nav.links{ display:flex; gap:28px; align-items:center; }
+  nav.links a{
+    font-size:0.88rem; font-weight:500; text-decoration:none;
+    color:var(--ink); position:relative; padding-bottom:2px;
+  }
+  nav.links a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:1px;
+    background:var(--amber); transition:width .25s ease;
+  }
+  nav.links a:hover::after{ width:100%; }
+  .nav-cta{
+    background:var(--ink); color:var(--paper-2);
+    padding:9px 18px; font-size:0.82rem; font-weight:600;
+    text-decoration:none; border-radius:var(--radius);
+    font-family:'IBM Plex Mono', monospace;
+    white-space:nowrap;
+  }
+  .mobile-links{ display:none; }
+  @media (max-width:820px){
+    nav.links a:not(.nav-cta){ display:none; }
+    .nav-cta{ padding:8px 14px; font-size:0.75rem; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:76px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:48px;
+    align-items:center;
+  }
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; }
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem; font-weight:600;
+    color:var(--ink-soft);
+    letter-spacing:0.1em; text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--amber);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(242,169,0,0.5); }
+    50%{ box-shadow:0 0 0 5px rgba(242,169,0,0); }
+  }
+  .hero h1{
+    font-size:clamp(2.3rem, 4.6vw, 3.6rem);
+    font-weight:700;
+    line-height:1.04;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--teal);
+  }
+  .hero p.lead{
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin-bottom:32px;
+  }
+  .hero-ctas{
+    display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px;
+  }
+  .btn-primary{
+    background:var(--ink); color:var(--paper-2);
+    padding:14px 26px; text-decoration:none;
+    font-weight:600; font-size:0.94rem;
+    border-radius:var(--radius);
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-secondary{
+    border:1px solid var(--line-strong);
+    padding:14px 26px; text-decoration:none;
+    font-weight:600; font-size:0.94rem;
+    color:var(--ink); border-radius:var(--radius);
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .trade-legend{
+    display:flex; flex-wrap:wrap; gap:10px;
+  }
+  .trade-chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem; font-weight:600;
+    padding:6px 11px;
+    border-radius:20px;
+    border:1px solid var(--line-strong);
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--paper-2);
+  }
+  .swatch{ width:8px; height:8px; border-radius:50%; display:inline-block; }
+  .sw-elec{ background:var(--amber); }
+  .sw-plmb{ background:var(--teal); }
+  .sw-hvac{ background:var(--steel); }
+  .sw-gen{ background:var(--rust); }
+
+  /* hero ticket art */
+  .hero-art{ position:relative; }
+  .ticket-card{
+    background:var(--ink);
+    color:var(--paper-2);
+    border-radius:4px;
+    padding:26px 26px 22px;
+    position:relative;
+    box-shadow:10px 10px 0 rgba(20,31,39,0.08);
+  }
+  .ticket-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    border-bottom:1px dashed rgba(247,247,241,0.25);
+    padding-bottom:16px; margin-bottom:16px;
+  }
+  .ticket-top .t-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem; letter-spacing:0.1em;
+    color:rgba(247,247,241,0.55); text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .ticket-top .t-value{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600; font-size:1.02rem;
+  }
+  .status-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem; font-weight:600;
+    background:var(--amber); color:var(--ink);
+    padding:4px 9px; border-radius:2px;
+    letter-spacing:0.05em;
+  }
+  .ticket-rows{ display:flex; flex-direction:column; gap:12px; margin-bottom:18px; }
+  .ticket-row{ display:flex; justify-content:space-between; align-items:center; font-size:0.88rem; }
+  .ticket-row .r-label{ color:rgba(247,247,241,0.55); font-family:'IBM Plex Mono', monospace; font-size:0.72rem; }
+  .ticket-row .r-val{ font-weight:600; }
+  .route-svg{ width:100%; height:auto; display:block; margin-top:6px; }
+  .route-dot{
+    animation:travel 5s linear infinite;
+    offset-path:path('M10,60 C 60,10 120,110 180,60 S 300,10 350,60');
+  }
+  @keyframes travel{
+    0%{ offset-distance:0%; }
+    100%{ offset-distance:100%; }
+  }
+
+  /* ---------- TRUST BAR ---------- */
+  .trustbar{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:22px 0;
+    background:var(--paper-2);
+  }
+  .trustbar .wrap{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+  }
+  .trust-item{
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .trust-item .num{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size:1.5rem;
+  }
+  .trust-item .lbl{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem; color:var(--ink-soft);
+    letter-spacing:0.04em; text-transform:uppercase;
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{ padding:88px 0; }
+  .sec-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:44px; gap:24px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+    padding-bottom:20px;
+  }
+  .sec-head .sec-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem; font-weight:600; letter-spacing:0.1em;
+    color:var(--ink-soft); text-transform:uppercase; margin-bottom:10px;
+  }
+  .sec-head h2{ font-size:clamp(1.7rem,3vw,2.3rem); font-weight:700; }
+  .sec-head p{ color:var(--ink-soft); max-width:38ch; font-size:0.95rem; }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:900px){ .services-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .services-grid{ grid-template-columns:1fr; } }
+  .service-card{
+    background:var(--paper-2);
+    padding:32px 26px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .service-card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem; font-weight:700; letter-spacing:0.06em;
+    padding:4px 8px; border-radius:2px;
+    width:fit-content; color:var(--paper-2);
+  }
+  .tag-elec{ background:var(--amber); color:var(--ink); }
+  .tag-plmb{ background:var(--teal); }
+  .tag-hvac{ background:var(--steel); }
+  .tag-gen{ background:var(--rust); }
+  .service-card h3{ font-size:1.15rem; font-weight:600; }
+  .service-card p{ font-size:0.88rem; color:var(--ink-soft); }
+  .service-card .from-review{
+    margin-top:auto; padding-top:14px; border-top:1px dashed var(--line);
+    font-size:0.78rem; font-style:italic; color:var(--ink-soft);
+  }
+
+  /* ---------- CREW ---------- */
+  .crew-wrap{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:start;
+  }
+  @media (max-width:860px){ .crew-wrap{ grid-template-columns:1fr; gap:32px; } }
+  .crew-names{
+    display:flex; flex-wrap:wrap; gap:10px;
+  }
+  .crew-chip{
+    border:1px solid var(--line-strong);
+    padding:9px 14px; border-radius:20px;
+    font-size:0.85rem; font-weight:500;
+    display:flex; align-items:center; gap:8px;
+    background:var(--paper-2);
+  }
+  .crew-chip .role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.65rem; color:var(--ink-soft);
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  }
+  @media (max-width:900px){ .reviews-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px){ .reviews-grid{ grid-template-columns:1fr; } }
+  .stub{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    position:relative;
+    padding:24px 22px 20px;
+    clip-path: polygon(0 0, 8px 6px, 16px 0, 24px 6px, 32px 0, 40px 6px, 48px 0, 56px 6px, 64px 0, 72px 6px, 80px 0, 88px 6px, 96px 0, 100% 0, 100% 100%, 0 100%);
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .stub-top{
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .stub-code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem; font-weight:700;
+    padding:3px 8px; border-radius:2px; color:var(--paper-2);
+  }
+  .stub-code.elec{ background:var(--amber); color:var(--ink); }
+  .stub-code.plmb{ background:var(--teal); }
+  .stub-code.hvac{ background:var(--steel); }
+  .stub-code.gen{ background:var(--rust); }
+  .stub-stars{ font-size:0.8rem; letter-spacing:1px; color:var(--amber); }
+  .stub blockquote{
+    font-size:0.94rem; line-height:1.55; color:var(--ink);
+  }
+  .stub-foot{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:12px; border-top:1px dashed var(--line);
+    font-size:0.8rem;
+  }
+  .stub-foot .who{ font-weight:600; }
+  .stub-foot .src{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color:var(--ink-soft); }
+
+  .response-note{
+    margin-top:48px;
+    background:var(--ink); color:var(--paper-2);
+    padding:28px 30px; border-radius:4px;
+    display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;
+  }
+  .response-note .rn-label{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem;
+    letter-spacing:0.08em; text-transform:uppercase; color:rgba(247,247,241,0.55);
+    margin-bottom:8px;
+  }
+  .response-note p{ font-size:0.92rem; max-width:60ch; }
+
+  /* ---------- AREA / CTA ---------- */
+  .area{
+    background:var(--ink); color:var(--paper-2);
+  }
+  .area .sec-head{ border-bottom-color:rgba(247,247,241,0.18); }
+  .area .sec-head .sec-eyebrow{ color:rgba(247,247,241,0.55); }
+  .area .sec-head p{ color:rgba(247,247,241,0.6); }
+  .area-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center; }
+  @media (max-width:860px){ .area-grid{ grid-template-columns:1fr; } }
+  .zip-cloud{ display:flex; flex-wrap:wrap; gap:10px; }
+  .zip-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    border:1px solid rgba(247,247,241,0.25);
+    padding:8px 13px; border-radius:20px;
+  }
+  .cta-panel{
+    background:var(--paper-2); color:var(--ink);
+    padding:34px 30px; border-radius:4px;
+  }
+  .cta-panel h3{ font-size:1.3rem; margin-bottom:10px; }
+  .cta-panel p{ color:var(--ink-soft); font-size:0.9rem; margin-bottom:22px; }
+  .cta-panel .btn-primary{ width:100%; justify-content:center; }
+  .cta-panel .placeholder{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+    color:var(--ink-soft); margin-top:14px; text-align:center;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:36px 0; border-top:1px solid var(--line);
+  }
+  footer .wrap{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+  }
+  footer .f-left{ display:flex; align-items:center; gap:10px; font-weight:600; font-family:'Space Grotesk', sans-serif; }
+  footer .f-right{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--ink-soft); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">
+      <svg class="logo-mark" viewBox="0 0 30 30" fill="none">
+        <circle cx="15" cy="15" r="13" stroke="#141F27" stroke-width="2"/>
+        <path d="M9 15 L13 19 L21 10" stroke="#F2A900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Circle&nbsp;E
+        <span class="logo-sub">FACILITY &amp; HOME SERVICES · DFW</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#area">Service Area</a>
+      <a class="nav-cta" href="#contact">Request Service</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <div class="eyebrow"><span class="dot"></span> DISPATCHING ACROSS DALLAS–FORT WORTH</div>
+      <h1>Electrical, plumbing &amp; HVAC — <em>done right</em>, the first time.</h1>
+      <p class="lead">Circle E handles the calls other contractors dread: the odd electrical fault, the sewer smell no one can trace, the AC that dies in July. One team, three trades, and a dispatch board that actually answers.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Request Service →</a>
+        <a href="#reviews" class="btn-secondary">Read the reviews</a>
+      </div>
+      <div class="trade-legend">
+        <span class="trade-chip"><span class="swatch sw-elec"></span> Electrical</span>
+        <span class="trade-chip"><span class="swatch sw-plmb"></span> Plumbing</span>
+        <span class="trade-chip"><span class="swatch sw-hvac"></span> HVAC</span>
+        <span class="trade-chip"><span class="swatch sw-gen"></span> Facility Maintenance</span>
+      </div>
+    </div>
+
+    <div class="hero-art reveal">
+      <div class="ticket-card">
+        <div class="ticket-top">
+          <div>
+            <div class="t-label">Work Order</div>
+            <div class="t-value mono">#CE-2461</div>
+          </div>
+          <span class="status-tag">DISPATCHED</span>
+        </div>
+        <div class="ticket-rows">
+          <div class="ticket-row"><span class="r-label">SERVICE</span><span class="r-val">AC Unit — No Cooling</span></div>
+          <div class="ticket-row"><span class="r-label">TRADE</span><span class="r-val">HVAC</span></div>
+          <div class="ticket-row"><span class="r-label">ETA</span><span class="r-val">Same-day</span></div>
+        </div>
+        <svg class="route-svg" viewBox="0 0 360 120" fill="none">
+          <path d="M10,60 C 60,10 120,110 180,60 S 300,10 350,60" stroke="rgba(247,247,241,0.2)" stroke-width="1.5" stroke-dasharray="3 6"/>
+          <circle cx="10" cy="60" r="5" fill="#F2A900"/>
+          <circle cx="350" cy="60" r="5" fill="#2B7A78"/>
+          <circle class="route-dot" r="4.5" fill="#F7F7F1"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trustbar">
+  <div class="wrap">
+    <div class="trust-item"><span class="num mono">19</span><span class="lbl">Recent Google reviews</span></div>
+    <div class="trust-item"><span class="num mono">3</span><span class="lbl">Trades under one roof</span></div>
+    <div class="trust-item"><span class="num mono">DFW</span><span class="lbl">Homes &amp; facilities served</span></div>
+    <div class="trust-item"><span class="num mono">24/7</span><span class="lbl">Emergency dispatch</span></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">What we handle</div>
+        <h2>Four trades. One point of contact.</h2>
+      </div>
+      <p>Property managers call once and get plumbing, electrical, HVAC and general repairs coordinated by the same dispatch team.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <span class="tag tag-elec">ELECTRICAL</span>
+        <h3>Wiring, panels &amp; security</h3>
+        <p>Rewires, floodlights, security camera runs, and troubleshooting the fixes other electricians left half-done.</p>
+        <p class="from-review">"He installed security cameras and floodlights for me and did excellent work." — Don Mc</p>
+      </div>
+      <div class="service-card">
+        <span class="tag tag-plmb">PLUMBING</span>
+        <h3>Leaks, odors &amp; code issues</h3>
+        <p>From frozen spigots to sewer odors that stump other crews — including plumbing calls that end up involving the city.</p>
+        <p class="from-review">"He completely took over a difficult situation that dealt with the City." — Azalea Saldivar</p>
+      </div>
+      <div class="service-card">
+        <span class="tag tag-hvac">HVAC</span>
+        <h3>Repair &amp; full replacement</h3>
+        <p>Heater and AC diagnostics, same-day repairs, and full unit replacements when it's past saving.</p>
+        <p class="from-review">"Our AC had been broken for almost a month — as soon as it was replaced it started getting colder." — Yesenia Guadarrama</p>
+      </div>
+      <div class="service-card">
+        <span class="tag tag-gen">FACILITY</span>
+        <h3>General maintenance</h3>
+        <p>Fire-inspection punch lists, structural diagnostics, grout and finish work — the miscellaneous jobs a facility can't put off.</p>
+        <p class="from-review">"He came in with a great quote and a diagnosis even a structural engineer missed." — Jim Flores</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="crew" style="background:var(--paper-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap crew-wrap">
+    <div class="reveal">
+      <div class="sec-eyebrow">On the roster</div>
+      <h2 style="font-size:1.9rem; margin-top:10px; margin-bottom:16px;">Names our customers ask for by name.</h2>
+      <p style="color:var(--ink-soft); font-size:0.95rem;">Good service companies are really just good people. These are a few who show up again and again in customer reviews.</p>
+    </div>
+    <div class="crew-names reveal">
+      <span class="crew-chip">Seann <span class="role mono">OWNER</span></span>
+      <span class="crew-chip">Jeff <span class="role mono">ELEC</span></span>
+      <span class="crew-chip">Roman <span class="role mono">HVAC</span></span>
+      <span class="crew-chip">Gage <span class="role mono">HVAC</span></span>
+      <span class="crew-chip">Chris <span class="role mono">PLMB</span></span>
+      <span class="crew-chip">Roger <span class="role mono">PLMB</span></span>
+      <span class="crew-chip">James <span class="role mono">PLMB</span></span>
+      <span class="crew-chip">Ryleigh <span class="role mono">PLMB</span></span>
+      <span class="crew-chip">Gary <span class="role mono">GEN</span></span>
+      <span class="crew-chip">Luis <span class="role mono">GEN</span></span>
+      <span class="crew-chip">Veronica <span class="role mono">DISPATCH</span></span>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">Straight from Google</div>
+        <h2>What DFW is saying</h2>
+      </div>
+      <p>A sample of recent reviews, tagged by the trade the job fell under.</p>
+    </div>
+
+    <div class="reviews-grid reveal">
+      <div class="stub">
+        <div class="stub-top"><span class="stub-code elec">ELEC</span><span class="stub-stars">★★★★★</span></div>
+        <blockquote>"Jeff installed security cameras and floodlights — excellent work, friendly and professional. With his knowledge, you can be sure the job is done right."</blockquote>
+        <div class="stub-foot"><span class="who">Don Mc</span><span class="src mono">GOOGLE REVIEW</span></div>
+      </div>
+
+      <div class="stub">
+        <div class="stub-top"><span class="stub-code hvac">HVAC</span><span class="stub-stars">★★★★★</span></div>
+        <blockquote>"Roman, Jeff and Dillan replaced our old unit — our AC had been broken almost a month. Truthfully, lifesavers. It started getting colder right away."</blockquote>
+        <div class="stub-foot"><span class="who">Yesenia Guadarrama</span><span class="src mono">GOOGLE REVIEW</span></div>
+      </div>
+
+      <div class="stub">
+        <div class="stub-top"><span class="stub-code plmb">PLMB</span><span class="stub-stars">★★★★★</span></div>
+        <blockquote>"Chris has great communication and completely took over a difficult situation involving the City. Roger and James also solved an ongoing sewer odor issue."</blockquote>
+        <div class="stub-foot"><span class="who">Azalea Saldivar</span><span class="src mono">GOOGLE REVIEW</span></div>
+      </div>
+
+      <div class="stub">
+        <div class="stub-top"><span class="stub-code gen">GEN</span><span class="stub-stars">★★★★★</span></div>
+        <blockquote>"Circle-E is my one-stop shop for electrical, plumbing, HVAC, and construction. Pricing is reasonable, work is quality, and Veronica is especially attentive and fast."</blockquote>
+        <div class="stub-foot"><span class="who">Kelly S</span><span class="src mono">GOOGLE REVIEW</span></div>
+      </div>
+
+      <div class="stub">
+        <div class="stub-top"><span class="stub-code gen">GEN</span><span class="stub-stars">★★★★★</span></div>
+        <blockquote>"I needed items repaired quickly before a fire marshal reinspection a week out. Veronica got it accomplished with time to spare."</blockquote>
+        <div class="stub-foot"><span class="who">Steve Adams</span><span class="src mono">GOOGLE REVIEW</span></div>
+      </div>
+
+      <div class="stub">
+        <div class="stub-top"><span class="stub-code gen">GEN</span><span class="stub-stars">★★★★★</span></div>
+        <blockquote>"Ryleigh and the team have been pivotal in keeping many of our stores running smoothly — very responsive, and their techs are knowledgeable."</blockquote>
+        <div class="stub-foot"><span class="who">Miguel Chung</span><span class="src mono">GOOGLE REVIEW</span></div>
+      </div>
+    </div>
+
+    <div class="response-note reveal">
+      <div>
+        <div class="rn-label">Owner's habit</div>
+        <p>Circle E replies to almost every review — good or tricky — usually within a few months, by name, thanking the tech involved. It's a small thing that tells you a lot about how the office is run.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="area" id="area">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-eyebrow">Coverage</div>
+        <h2>Serving homes &amp; facilities across DFW</h2>
+      </div>
+      <p>Residential calls and multi-location commercial contracts, dispatched from the same board.</p>
+    </div>
+    <div class="area-grid">
+      <div class="reveal">
+        <div class="zip-cloud">
+          <span class="zip-chip">Fort Worth</span>
+          <span class="zip-chip">Dallas</span>
+          <span class="zip-chip">Arlington</span>
+          <span class="zip-chip">Irving</span>
+          <span class="zip-chip">Grapevine</span>
+          <span class="zip-chip">North Richland Hills</span>
+          <span class="zip-chip">Mansfield</span>
+          <span class="zip-chip">+ surrounding DFW</span>
+        </div>
+        <p style="margin-top:24px; color:rgba(247,247,241,0.6); font-size:0.9rem; max-width:44ch;">
+          Multi-site retailers, property management groups, and homeowners all route through the same dispatch process — request the job, get a trade-matched tech, get a straight quote.
+        </p>
+      </div>
+      <div class="cta-panel reveal" id="contact">
+        <h3>Request service</h3>
+        <p>Tell us what's going on and which trade it falls under — we'll route it to the right tech.</p>
+        <a href="#" class="btn-primary">Call to Schedule →</a>
+        <div class="placeholder">[ ADD PHONE NUMBER + REQUEST FORM LINK HERE ]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-left">
+      <svg width="22" height="22" viewBox="0 0 30 30" fill="none">
+        <circle cx="15" cy="15" r="13" stroke="#141F27" stroke-width="2"/>
+        <path d="M9 15 L13 19 L21 10" stroke="#F2A900" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Circle E Facility &amp; Home Services
+    </div>
+    <div class="f-right">ELECTRICAL · PLUMBING · HVAC · GENERAL MAINTENANCE — DFW</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.12 });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
